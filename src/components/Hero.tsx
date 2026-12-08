@@ -10,7 +10,7 @@ const letters = [...profile.name.split(''), '.'];
 
 export function Hero() {
   return (
-    <section aria-label="Introduction" className="grid-dark relative overflow-hidden text-white">
+    <header aria-label="Introduction" className="grid-dark relative overflow-hidden text-white">
       <div className="mx-auto flex min-h-[86vh] max-w-7xl flex-col px-6 py-6 md:px-10">
         <motion.nav
           aria-label="Primary"
@@ -97,6 +97,6 @@ export function Hero() {
           </motion.p>
         </div>
       </div>
-    </section>
+    </header>
   );
 }

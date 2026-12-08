@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { ProjectItem } from '@/data/portfolio';
 import { TerminalIcon } from 'lucide-react';
 
@@ -26,11 +27,13 @@ export function ProjectImage({ project, className = '', aspect = 'video' }: Proj
           {!isLoaded && (
             <div className="absolute inset-0 animate-pulse bg-white/5" />
           )}
-          <img
+          <Image
+            fill
             src={project.image}
             alt={`${project.title} preview`}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
+            sizes={aspect === 'video' ? '100vw' : '(max-width: 767px) 100vw, 320px'}
             className={`h-full w-full object-cover transition-opacity duration-300 ${
               isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
